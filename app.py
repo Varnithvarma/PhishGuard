@@ -1,5 +1,6 @@
 from flask import Flask, render_template, request
 from detector import analyze_email
+from ml_detector import predict_email_ml
 
 app = Flask(__name__)
 
@@ -13,18 +14,24 @@ def home():
 def analyze():
     email_text = request.form.get("email_text", "")
 
+    print("\n========== EMAIL TEXT RECEIVED ==========")
+    print(email_text)
+    print("=========================================\n")
+
     if not email_text.strip():
         return render_template(
             "index.html",
             error="Please paste an email before analyzing."
         )
 
-    result = analyze_email(email_text)
+    rule_result = analyze_email(email_text)
+    ml_result = predict_email_ml(email_text)
 
     return render_template(
         "result.html",
         email_text=email_text,
-        result=result
+        result=rule_result,
+        ml_result=ml_result
     )
 
 
