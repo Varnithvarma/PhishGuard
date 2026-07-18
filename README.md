@@ -372,8 +372,7 @@ Styles the website. Keeps the interface clean and readable with a light backgrou
 | Version 1 | Python terminal phishing scanner | Complete |
 | Version 2 | Flask web application | Complete |
 | Version 3 | Machine learning email classifier | Complete |
-| Version 4 | AI explanation system | Planned |
-| Version 5 | Online deployment | Planned |
+| Version 4 | Online deployment | Planned |
 
 ---
 
